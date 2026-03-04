@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 关键：适配手机屏幕，微信打开不缩放 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>给宝贝的生日贺卡</title>
+    <!-- 引入样式文件 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 贺卡主体 -->
+    <div class="card">
+        <!-- 背景图 -->
+        <div class="card-bg"></div>
+        <!-- 祝福语区域 -->
+        <div class="greeting">
+            <h1 id="name">亲爱的宝贝</h1>
+            <p class="wish">生日快乐🎂</p>
+            <p class="detail">愿你永远开心，被爱包围～</p>
+        </div>
+        <!-- 点击播放音乐的按钮 -->
+        <button id="playBtn">点击播放生日歌🎵</button>
+        <!-- 音频元素（默认隐藏） -->
+        <audio id="birthdayMusic" src="assets/EXO.mp3" loop></audio>
+    </div>
+
+    <!-- 引入交互脚本 -->
+    <script src="script.js"></script>
+</body>
+</html>

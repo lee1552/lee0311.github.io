@@ -1,0 +1,99 @@
+/* 全局样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 页面背景 */
+body {
+    height: 100vh; /* 占满手机屏幕高度 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #fdf2f8; /* 浅粉色背景 */
+    font-family: "微软雅黑", sans-serif; /* 适配中文 */
+}
+
+/* 贺卡容器 */
+.card {
+    width: 90%; /* 手机宽度的90%，避免太宽 */
+    max-width: 400px; /* 最大宽度，适配大屏手机 */
+    height: 70vh;
+    position: relative; /* 用于子元素定位 */
+    border-radius: 20px; /* 圆角，更温馨 */
+    overflow: hidden; /* 隐藏超出部分 */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1); /* 轻微阴影，有立体感 */
+    opacity: 0; /* 初始隐藏，用于渐显效果 */
+    transform: translateY(20px); /* 初始下移，用于渐显效果 */
+    animation: showCard 1s ease forwards; /* 渐显动画 */
+}
+
+/* 贺卡背景图 */
+.card-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url(assets/6.jpg) center/cover; /* 背景图居中铺满 */
+    /* 加一层半透明蒙版，避免文字看不清 */
+    background-color: rgba(255, 240, 245, 0.7);
+    background-blend-mode: soft-light;
+}
+
+/* 祝福语区域 */
+.greeting {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #d63384; /* 玫红色文字，温馨 */
+    z-index: 10; /* 确保文字在背景上层 */
+}
+
+.greeting h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.greeting .wish {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.greeting .detail {
+    font-size: 1.2rem;
+    color: #8b2c62;
+}
+
+/* 播放音乐按钮 */
+#playBtn {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 20px;
+    background-color: #ff69b4;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: background-color 0.3s;
+}
+
+#playBtn:hover {
+    background-color: #ff1493;
+}
+
+/* 贺卡渐显动画 */
+@keyframes showCard {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
